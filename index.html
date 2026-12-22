@@ -33,7 +33,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 .hub{background:#fff;color:#0d1220;border-radius:16px;padding:12px 18px;margin-top:24px}.hub b,.net b{display:block;font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.25}.net{list-style:none;margin:0 0 0 28px;padding:12px 0 0;font-size:15px}.net li{position:relative;padding:6px 0 6px 58px;min-height:60px;display:flex;flex-direction:column;justify-content:center}
 .net li::before{content:"";position:absolute;left:0;top:calc(-50% - 20px);height:calc(100% + 20px);width:44px;border:solid var(--yel);border-width:0 0 6px 6px;border-bottom-left-radius:18px}.net li:first-child::before{top:-14px;height:calc(50% + 14px)}
 .stack{display:grid;gap:14px}.stack .c{grid-column:auto;transition:transform .2s}.stack .c:hover{transform:translateY(-3px)}.ico{display:block;width:46px;height:46px;padding:11px;margin-bottom:14px;border-radius:15px;background:var(--blue);fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.stack h3{margin-bottom:6px}.stack p{color:var(--soft)}.nb{white-space:nowrap}
-.rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px;margin-top:26px}.rec p{color:var(--soft);margin-top:6px}.num{display:grid;place-items:center;width:46px;height:46px;margin-bottom:14px;border-radius:50%;background:var(--yel);color:#0d1220;font-weight:800;font-size:20px}
+.rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px;margin-top:26px}.rec p{color:var(--soft);margin-top:6px}.blue .rec p{color:#dfe7ff}.blue .ico{background:#ffffff2b}.num{display:grid;place-items:center;width:46px;height:46px;margin-bottom:14px;border-radius:50%;background:var(--yel);color:#0d1220;font-weight:800;font-size:20px}
 .fold{list-style:none;margin:22px 0 0;padding:8px 16px;border-radius:20px;background:var(--bg);font-weight:600}.fold li{display:flex;align-items:center;gap:14px;padding:11px 0;border-top:1px solid var(--line)}.fold li:first-child{border:0}.fold li::before{content:"";flex:none;width:28px;height:21px;background:var(--yel);border-radius:3px;clip-path:polygon(0 0,42% 0,52% 18%,100% 18%,100% 100%,0 100%)}.fold+p,.s7 h2+p,.s5 h2+p{margin-top:14px}.map{display:block;width:100%;height:auto;margin:22px 0 10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px}.chips span{background:var(--bg);border-radius:99px;padding:7px 14px;font-size:15px;font-weight:600}.s6 h2{margin-bottom:26px}
 ol{list-style:none;margin:0;padding:0 0 0 7px}ol li{position:relative;padding:0 0 22px 26px;border-left:3px solid var(--line)}ol li:last-child{border-color:transparent;padding-bottom:0}ol li::before{content:"";position:absolute;left:-10px;top:3px;width:17px;height:17px;border-radius:50%;background:var(--card);border:4px solid var(--soft)}ol li:nth-child(-n+2)::before{background:var(--yel);border-color:var(--blue)}time{font-size:14px;font-weight:600;color:var(--soft)}
@@ -85,6 +85,15 @@ ol{list-style:none;margin:0;padding:0 0 0 7px}ol li{position:relative;padding:0 
 <p class="small">Sample data for this demo, not company records.</p>
 </section>
 
+<section class="c blue"><h2>Closing the ways around the web filter</h2>
+<p style="margin-top:14px">Some blocked sites still opened, because browsers had ways past the filter. In December 2026 I closed four of them on the firewall without deleting a rule. Google Meet, Teams, Zoom and LinkedIn were checked and still worked, and every change is logged with the steps to undo it.</p>
+<div class="rec">
+<div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg><h3>QUIC</h3><p>A newer web protocol the filter could not read. Blocked, so browsers use normal HTTPS.</p></div>
+<div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><h3>DNS over HTTPS</h3><p>Hid which site the browser was looking up. Denied in the app filter.</p></div>
+<div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6zM4 4l16 16"/></svg><h3>Encrypted Client Hello</h3><p>Hid the real site name behind a shared one. Blocked.</p></div>
+<div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v9H5zM8 11V8a4 4 0 0 1 8 0v3"/></svg><h3>VPN extension</h3><p>Carried blocked sites through another country. The servers it used are now blocked.</p></div>
+</div></section>
+
 <section class="c"><h2>I keep the records behind the equipment</h2>
 <div class="rec">
 <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6"/></svg><h3>Purchases</h3><p>Three years of IT bills and vendor details, with bulk orders, credit notes and debit notes.</p></div>
@@ -98,7 +107,7 @@ ol{list-style:none;margin:0;padding:0 0 0 7px}ol li{position:relative;padding:0 
 <ul class="fold"><li>Governance and policy</li><li>Infrastructure and network</li><li>Security and cyber</li><li>Asset and inventory</li><li>Projects and development</li><li>Support and knowledge base</li></ul></section>
 
 <section class="c s5 inv"><h2>The network on one page</h2>
-<p>I drew up the office network diagram: internet lines with a backup, the firewall, and a separate address range for each LAN.</p>
+<p>I drew up the office network diagram: internet lines with a backup, the firewall, and a separate address range for each LAN. I also speed-test each internet line and report how much it carries.</p>
 <svg class="map" viewBox="0 0 400 230" role="img" aria-label="Simplified network: internet, then firewall, then three LANs"><path d="M200 50v44M200 134v44M70 178v-20h260v20" fill="none" stroke="#5f8bff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="135" y="8" width="130" height="44" rx="22" fill="#ffd43b"/><rect x="125" y="92" width="150" height="44" rx="14" fill="#1f4bff"/><g fill="#a9c6ff"><rect x="20" y="178" width="100" height="44" rx="14"/><rect x="150" y="178" width="100" height="44" rx="14"/><rect x="280" y="178" width="100" height="44" rx="14"/></g><g font-family="Manrope,sans-serif" font-weight="800" font-size="17" text-anchor="middle" fill="#0d1220"><text x="200" y="36">Internet</text><text x="200" y="120" fill="#fff">Firewall</text><text x="70" y="206">LAN</text><text x="200" y="206">LAN</text><text x="330" y="206">LAN</text></g></svg>
 <p style="font-size:14px">Simplified picture, not the real layout.</p></section>
 
@@ -115,14 +124,14 @@ ol{list-style:none;margin:0;padding:0 0 0 7px}ol li{position:relative;padding:0 
 <ul class="net"><li><b>Mumbai</b>Maharashtra</li><li><b>Kolkata</b>West Bengal</li><li><b>Bengaluru</b>Karnataka</li><li><b>Hyderabad</b>Telangana</li><li><b>Jaipur</b>Rajasthan</li><li><b>Haryana</b></li></ul></section>
 
 <div class="s5 stack">
-<article class="c"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5zM5.6 5.6l12.8 12.8"/></svg><h3>Blocking streaming and social media</h3><p>Set up firewall rules to block OTT streaming and other unwanted traffic. On some laptops I also block WhatsApp and Facebook through the Windows hosts file.</p></article>
+<article class="c"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5zM5.6 5.6l12.8 12.8"/></svg><h3>Blocking streaming and social media</h3><p>Set up firewall rules to block OTT, piracy, rummy and social media sites, while LinkedIn and video meetings stay open. On some laptops I also use the Windows hosts file.</p></article>
 <article class="c"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg><h3>Supporting ISO/IEC 27001 certification</h3><p>Supported the company's ISO/IEC 27001:2022 certification in November 2026 by providing IT details and records. I also support access reviews and keep patch and change records.</p></article>
 <article class="c"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><h3>Backups and virtual machines</h3><p>Run backups with Veeam, check that they restore, and manage <span class="nb">Hyper-V</span> virtual machines alongside Windows Server and Active Directory.</p></article>
 </div>
 
 <section class="c s6" id="skills"><h2>What I work with</h2>
 <h3>Servers</h3><p class="chips"><span>Windows Server 2022</span><span>Active Directory</span><span>Group Policy</span><span>File shares and quotas</span><span class="nb">Hyper-V</span><span>Veeam Backup</span></p>
-<h3>Security</h3><p class="chips"><span>Sophos Firewall</span><span>Sophos Endpoint</span><span>Web filtering</span><span>SSL VPN</span></p>
+<h3>Security</h3><p class="chips"><span>Sophos Firewall</span><span>Sophos Endpoint</span><span>Web filtering</span><span>App control</span><span>SSL VPN</span></p>
 <h3>Network</h3><p class="chips"><span>TCP/IP</span><span>DNS</span><span>DHCP</span><span>Subnets</span></p>
 <h3>Microsoft 365</h3><p class="chips"><span>Users and licences</span><span>Exchange Online</span><span>Teams</span></p>
 <h3>IT operations</h3><p class="chips" style="margin-bottom:0"><span>L1/L2 support</span><span>Remote support</span><span>Remote CCTV</span><span>Asset management</span><span>Purchase records</span><span>Excel dashboards</span></p></section>
